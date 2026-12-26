@@ -1,16 +1,16 @@
 #include "raylib.h"
 #include "physics/body.h"
-#include "./math/vector2d.h"
+#include "math/vector2d.h"
 #include <iostream>
 
-void UpdatePhysics(double deltaTime, Circle& c) {
+void UpdatePhysics(float deltaTime, Entity& c) {
 
 	c.position.x += c.velocity.x * deltaTime;
 	c.position.y += c.velocity.y * deltaTime;
 
 }
 
-void HandleRendering(Circle& c) {
+void HandleRendering(const Circle& c) {
 	BeginDrawing();
 	ClearBackground(BLACK);
 	DrawCircle(c.position.x, c.position.y, c.radius, SKYBLUE);
