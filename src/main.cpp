@@ -1,19 +1,20 @@
 #include "raylib.h"
 #include "physics/body.h"
-#include "math.h"
+#include "./math/vector2d.h"
 #include <iostream>
 
-Vector2D pos{200, 200};
-Vector2D vel{1000, 0};
-Circle c{{pos, vel}, 100};
+void UpdatePhysics(double deltaTime, Circle& c) {
 
-void CreateEntities(double deltaTime) {
+	c.position.x += c.velocity.x * deltaTime;
+	c.position.y += c.velocity.y * deltaTime;
 
-	c.coordinate.x += c.velocity.x * deltaTime;
-	c.coordinate.y += c.velocity.y * deltaTime;
-	std::cout << "Coordinate x: " << c.coordinate.x << "\n";
-	DrawCircle(c.coordinate.x, c.coordinate.y, c.radius, SKYBLUE);
+}
 
+void HandleRendering(Circle& c) {
+	BeginDrawing();
+	ClearBackground(BLACK);
+	DrawCircle(c.position.x, c.position.y, c.radius, SKYBLUE);
+	EndDrawing();
 }
 
 int main() {
@@ -21,14 +22,13 @@ int main() {
 	InitWindow(800, 600, "Physics Engine");
 	SetTargetFPS(60);
 
+	Vector2D pos{200, 200};
+	Vector2D vel{100, 0};
+	Circle c{{pos, vel}, 25};
+
 	while (!WindowShouldClose()) {
-		double deltaTime = GetFrameTime();
-
-		BeginDrawing();
-		ClearBackground(BLACK);
-		CreateEntities(deltaTime);
-		EndDrawing();
-
+		UpdatePhysics(GetFrameTime(), c);
+		HandleRendering(c);
 	}
 
 	CloseWindow();

@@ -1,11 +1,11 @@
 #pragma once
-#include "../math.h"
+#include "../math/vector2d.h"
 
-struct Body {
-	struct Vector2D coordinate;
-	struct Vector2D velocity;
+struct Entity {
+	Vector2D position;
+	Vector2D velocity;
 };
 
-struct Circle : Body {
-	int radius;
+struct Circle : Entity {
+	float radius;
 };
