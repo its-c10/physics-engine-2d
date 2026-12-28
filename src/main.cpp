@@ -3,8 +3,11 @@
 #include "math/vector2d.h"
 #include <iostream>
 
+const float acceleration = 200.0f; // px/s^2
+
 void UpdatePhysics(float deltaTime, Entity& c) {
 
+	c.velocity.y += acceleration * deltaTime;
 	c.position.x += c.velocity.x * deltaTime;
 	c.position.y += c.velocity.y * deltaTime;
 
@@ -19,11 +22,11 @@ void HandleRendering(const Circle& c) {
 
 int main() {
 
-	InitWindow(800, 600, "Physics Engine");
+	InitWindow(1920, 1080, "Physics Engine");
 	SetTargetFPS(60);
 
-	Vector2D pos{200, 200};
-	Vector2D vel{100, 0};
+	Vector2D pos{400, 50};
+	Vector2D vel{0, 0};
 	Circle c{{pos, vel}, 25};
 
 	while (!WindowShouldClose()) {
